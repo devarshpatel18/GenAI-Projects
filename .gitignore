@@ -1,0 +1,16 @@
+# Secrets (NEVER push to GitHub)
+.env
+
+# Virtual environments
+.venv/
+venv/
+venv312/
+
+# Local vector database & uploaded cache files
+qdrant_db/
+.files/
+
+# Python & IDE cache
+__pycache__/
+*.py[cod]
+.idea/

@@ -1,0 +1,27 @@
+/* Smooth breathing cursor while Gemini streams text */
+:root {
+  --loading-cursor-size: 0.75rem;
+  --loading-cursor-color: hsl(217, 91%, 65%);
+  --loading-cursor-animation: gemini-pulse 1.4s ease-in-out infinite;
+  --stop-icon-animation: gemini-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes gemini-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+/* Clean rounded starter buttons & subtle hover lift */
+button {
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}

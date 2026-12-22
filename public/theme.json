@@ -1,0 +1,25 @@
+{
+  "custom_fonts": [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+  ],
+  "variables": {
+    "light": {
+      "--font-sans": "'Inter', sans-serif",
+      "--background": "0 0% 100%",
+      "--foreground": "222 47% 11%",
+      "--primary": "217 91% 60%",
+      "--primary-foreground": "0 0% 100%",
+      "--card": "210 40% 98%",
+      "--border": "214 32% 91%"
+    },
+    "dark": {
+      "--font-sans": "'Inter', sans-serif",
+      "--background": "222 25% 9%",
+      "--foreground": "210 40% 96%",
+      "--primary": "217 91% 65%",
+      "--primary-foreground": "222 47% 11%",
+      "--card": "222 22% 13%",
+      "--border": "217 20% 20%"
+    }
+  }
+}
