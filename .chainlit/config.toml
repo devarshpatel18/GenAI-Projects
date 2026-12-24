@@ -1,15 +1,3 @@
-[UI]
-name = "GenAI Assistant"
-description = "General-purpose AI Assistant with RAG & Vision — powered by Gemini"
-default_theme = "dark"
-layout = "default"
-alert_style = "modern"
-confirm_new_chat = false
-custom_css = "/public/stylesheet.css"
-github = "https://github.com/devarshpatel18/GenAI-Projects"
-
-
-
 [project]
 # Whether to enable telemetry (default: true).
 enable_telemetry = false
@@ -27,7 +15,7 @@ cache = false
 allow_origins = ["*"]
 
 [features]
-# Process and display HTML in messages. This can be a security risk (see https://stackoverflow.com/questions/19603097/why-is-it-dangerous-to-render-user-generated-html-or-javascript)
+# Process and display HTML in messages. This can be a security risk.
 unsafe_allow_html = false
 
 # Process and display mathematical expressions. This can clash with "$" characters in messages.
@@ -58,10 +46,10 @@ multi_modal = true
 
 [UI]
 # Name of the assistant.
-name = "Gemini AI Studio"
+name = "GenAI Assistant"
 
 # Description of the assistant.
-description = "PDF RAG, Vision & Coding Assistant"
+description = "General-purpose AI Assistant with RAG & Vision — powered by Gemini"
 
 # Default theme ("light" or "dark")
 default_theme = "dark"
@@ -80,6 +68,9 @@ confirm_new_chat = false
 
 # Custom CSS file path (relative to the project root, served from /public)
 custom_css = "/public/stylesheet.css"
+
+# GitHub repo link in header
+github = "https://github.com/devarshpatel18/GenAI-Projects"
 
 [meta]
 generated_by = "2.0"
