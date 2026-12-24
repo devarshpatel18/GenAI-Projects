@@ -64,26 +64,6 @@ def extract_text_from_file(file_path: str, file_name: str) -> str:
     return ""
 
 
-@cl.set_chat_profiles
-async def chat_profile():
-    return [
-        cl.ChatProfile(
-            name="General Assistant",
-            markdown_description="Balanced everyday AI for **Q&A, writing, RAG, and vision**.",
-        ),
-        cl.ChatProfile(
-            name="Senior Coder",
-            markdown_description="Clean code, debugging, **DSA & architecture** focus.",
-        ),
-        cl.ChatProfile(
-            name="RAG Document Analyst",
-            markdown_description="Deep analysis & citations for **PDF, DOCX, CSV & Excel** files.",
-        ),
-        cl.ChatProfile(
-            name="Study Tutor",
-            markdown_description="Step-by-step explanations with **analogies & examples**.",
-        ),
-    ]
 
 
 @cl.set_starters
