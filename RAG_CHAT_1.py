@@ -349,3 +349,4 @@ async def run_generation(user_text: str, image_parts=None):
         if any(code in error_text for code in ("503", "UNAVAILABLE")):
             msg.content = (
                 "The AI service"
+            )
