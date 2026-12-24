@@ -173,6 +173,11 @@ async def run_generation(user_text: str, image_parts=None):
                 full_reply += chunk.text
                 await msg.stream_token(chunk.text)
 
+        if not full_reply:
+            msg.content = "No response text was returned by the model."
+            await msg.update()
+            return
+
         msg.actions = [
             cl.Action(name="shorter", payload={"action": "shorter"}, label="⚡ Make Shorter"),
             cl.Action(name="eli10", payload={"action": "eli10"}, label="💡 Explain Simply"),
