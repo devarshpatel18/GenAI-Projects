@@ -71,7 +71,6 @@ async def set_starters():
         ),
     ]
 
-
 @cl.on_chat_start
 async def start():
     cl.user_session.set("history", [])
