@@ -191,7 +191,23 @@ async def run_generation(user_text: str, image_parts=None):
         cl.user_session.set("history", history)
 
     except Exception as e:
-        msg.content = f"**Error generating response:** `{e}`"
+        error_text = str(e)
+        print(f"GEMINI_ERROR: {error_text}", flush=True)
+
+        if "503" in error_text or "UNAVAILABLE" in error_text:
+            msg.content = (
+                "The AI service is temporarily busy right now. "
+                "Please wait a few seconds and try sending your message again."
+            )
+        elif "429" in error_text or "RESOURCE_EXHAUSTED" in error_text:
+            msg.content = (
+                "Too many requests right now. Please pause for a moment and try again."
+            )
+        else:
+            msg.content = (
+                "Sorry, I ran into a temporary issue generating a response. "
+                "Please try again in a moment."
+            )
         await msg.update()
 
 
