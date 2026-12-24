@@ -1,27 +1,49 @@
-/* Smooth breathing cursor while Gemini streams text */
+/* Smooth Inter font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 :root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --loading-cursor-size: 0.75rem;
-  --loading-cursor-color: hsl(217, 91%, 65%);
-  --loading-cursor-animation: gemini-pulse 1.4s ease-in-out infinite;
-  --stop-icon-animation: gemini-pulse 1.8s ease-in-out infinite;
+  --loading-cursor-animation: pulse-glow 1.4s ease-in-out infinite;
+  --stop-icon-animation: stop-pulse 1.8s ease-in-out infinite;
 }
 
-@keyframes gemini-pulse {
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Smooth breathing cursor while streaming */
+@keyframes pulse-glow {
   0%, 100% {
     opacity: 1;
     transform: scale(1);
   }
   50% {
-    opacity: 0.45;
+    opacity: 0.35;
     transform: scale(0.85);
   }
 }
 
-/* Clean rounded starter buttons & subtle hover lift */
-button {
-  transition: transform 0.15s ease, background-color 0.15s ease;
+@keyframes stop-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(0.92);
+  }
 }
 
-button:hover {
-  transform: translateY(-1px);
+/* Better code block styling */
+pre code {
+  border-radius: 10px !important;
+  font-size: 0.9rem !important;
+  line-height: 1.55 !important;
+}
+
+/* Subtle glass look for welcome screen */
+.watermark {
+  display: none !important;
 }

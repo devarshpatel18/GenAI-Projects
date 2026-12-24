@@ -1,3 +1,15 @@
+[UI]
+name = "GenAI Assistant"
+description = "General-purpose AI Assistant with RAG & Vision — powered by Gemini"
+default_theme = "dark"
+layout = "default"
+alert_style = "modern"
+confirm_new_chat = false
+custom_css = "/public/stylesheet.css"
+github = "https://github.com/devarshpatel18/GenAI-Projects"
+
+
+
 [project]
 # Whether to enable telemetry (default: true).
 enable_telemetry = false

@@ -50,6 +50,27 @@ def extract_text_from_file(file_path: str, file_name: str) -> str:
 
     return ""
 
+@cl.set_starters
+async def set_starters():
+    return [
+        cl.Starter(
+            label="Write Python Code",
+            message="Write a clean Python function for binary search and explain its time complexity.",
+        ),
+        cl.Starter(
+            label="Summarize a PDF",
+            message="I'm going to upload a document. Once I do, give me a clear bullet-point summary and key takeaways.",
+        ),
+        cl.Starter(
+            label="Explain a Concept",
+            message="Explain how Retrieval-Augmented Generation (RAG) works in simple terms with a real-world example.",
+        ),
+        cl.Starter(
+            label="Debug & Improve",
+            message="Help me review and optimize my code. Ask me to paste the snippet you want checked.",
+        ),
+    ]
+
 
 @cl.on_chat_start
 async def start():
