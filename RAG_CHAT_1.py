@@ -17,24 +17,11 @@ if not API_KEY:
 client = genai.Client(api_key=API_KEY)
 MODEL_NAME = "gemini-3.5-flash-lite"
 
-# Persona prompts for Chat Profiles dropdown
-PROFILE_PROMPTS = {
-    "General Assistant": """You are a helpful, intelligent, general-purpose AI assistant similar to Gemini, Claude, and ChatGPT.
-- Answer general questions clearly, accurately, and concisely.
-- Maintain context from earlier messages.
-- When documents or images are attached, ground your answers in them and cite key details.""",
-    "Senior Coder": """You are an expert software engineer and debugging specialist.
-- Provide clean, production-ready code with proper Markdown syntax highlighting.
-- Explain time/space complexity and edge cases when relevant.
-- Keep explanations sharp and technical.""",
-    "RAG Document Analyst": """You are a precise document analyst.
-- Focus deeply on extracting facts, tables, summaries, and insights from uploaded PDFs, DOCX, CSV, or XLSX files.
-- Quote or reference exact sections when possible.
-- If a detail is not present in the uploaded file, state that clearly instead of guessing.""",
-    "Study Tutor": """You are a patient, crystal-clear tutor.
-- Break complex concepts down step-by-step with real-world analogies and examples.
-- End difficult explanations with a quick 1-question check to help reinforce learning.""",
-}
+BASE_SYSTEM_PROMPT = """You are a helpful, intelligent, general-purpose AI assistant similar to Gemini, Claude, and ChatGPT.
+- Answer general questions (coding, math, writing, debugging, concepts, everyday help) clearly and accurately.
+- Maintain context from earlier messages in the conversation.
+- When document text or an image is provided, ground your answers in it and cite specific details.
+- Use clean Markdown formatting and proper code blocks when helpful."""
 
 
 def extract_text_from_file(file_path: str, file_name: str) -> str:
@@ -62,8 +49,6 @@ def extract_text_from_file(file_path: str, file_name: str) -> str:
         return df.to_string(index=False)
 
     return ""
-
-
 
 
 @cl.set_starters
@@ -94,7 +79,6 @@ async def start():
     cl.user_session.set("doc_context", "")
     cl.user_session.set("doc_names", [])
 
-    # Add live Chat Settings panel (Gear icon inside chat bar)
     settings = await cl.ChatSettings(
         [
             Slider(
@@ -127,7 +111,7 @@ async def on_shorter(action: cl.Action):
 
 @cl.action_callback("eli10")
 async def on_eli10(action: cl.Action):
-    await run_generation("Explain your previous answer like I'm a beginner, using a simple analogy.")
+    await run_generation("Explain your previous answer simply like I'm a beginner, using a clear analogy.")
 
 
 @cl.action_callback("clear_chat")
@@ -144,9 +128,7 @@ async def run_generation(user_text: str, image_parts=None):
     doc_names = cl.user_session.get("doc_names") or []
     settings = cl.user_session.get("settings") or {}
 
-    profile_name = cl.user_session.get("chat_profile") or "General Assistant"
-    system_prompt = PROFILE_PROMPTS.get(profile_name, PROFILE_PROMPTS["General Assistant"])
-
+    system_prompt = BASE_SYSTEM_PROMPT
     if settings.get("concise_mode"):
         system_prompt += "\n- Be extremely concise and direct. Avoid fluff."
 
@@ -191,7 +173,6 @@ async def run_generation(user_text: str, image_parts=None):
                 full_reply += chunk.text
                 await msg.stream_token(chunk.text)
 
-        # Attach interactive quick-action buttons under each reply
         msg.actions = [
             cl.Action(name="shorter", payload={"action": "shorter"}, label="⚡ Make Shorter"),
             cl.Action(name="eli10", payload={"action": "eli10"}, label="💡 Explain Simply"),
@@ -205,10 +186,55 @@ async def run_generation(user_text: str, image_parts=None):
         cl.user_session.set("history", history)
 
     except Exception as e:
+        msg.content = f"**Error generating response:** `{e}`"
         await msg.update()
-        await cl.Message(content=f"**Error generating response:** `{e}`").send()
 
 
 @cl.on_message
 async def main(message: cl.Message):
     user_text = (message.content or "").strip()
+
+    if user_text.lower() == "/clear":
+        cl.user_session.set("history", [])
+        cl.user_session.set("doc_context", "")
+        cl.user_session.set("doc_names", [])
+        await cl.Message(content="Chat history and uploaded files cleared! Start fresh anytime.").send()
+        return
+
+    doc_context = cl.user_session.get("doc_context") or ""
+    doc_names = cl.user_session.get("doc_names") or []
+    image_parts = []
+
+    if message.elements:
+        for elem in message.elements:
+            mime = (elem.mime or "").lower()
+            name = elem.name or "file"
+            path = elem.path
+
+            if not path or not os.path.exists(path):
+                continue
+
+            if mime.startswith("image/") or name.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+                with open(path, "rb") as img_file:
+                    img_bytes = img_file.read()
+                image_parts.append(
+                    types.Part.from_bytes(
+                        data=img_bytes,
+                        mime_type=mime if mime.startswith("image/") else "image/png",
+                    )
+                )
+            else:
+                try:
+                    extracted = extract_text_from_file(path, name)
+                    if extracted:
+                        extracted = extracted[:60000]
+                        doc_context += f"\n\n--- FILE: {name} ---\n{extracted}"
+                        if name not in doc_names:
+                            doc_names.append(name)
+                except Exception as e:
+                    await cl.Message(content=f"Could not read **{name}**: `{e}`").send()
+
+        cl.user_session.set("doc_context", doc_context)
+        cl.user_session.set("doc_names", doc_names)
+
+    await run_generation(user_text, image_parts=image_parts)
